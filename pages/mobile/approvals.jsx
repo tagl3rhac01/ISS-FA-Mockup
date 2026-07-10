@@ -117,18 +117,20 @@ function DisposalCard({ item }) {
         </p>
       </div>
 
-      <div className="flex items-center gap-3 px-4 py-3 mt-3.5 border-t border-[var(--border)] text-[var(--faint)] text-xs leading-4">
-        <span className="inline-flex items-center gap-[5px]">
-          <Icon name="history" size={15} />
-          {item.submitted}
-        </span>
-        <span className="inline-flex items-center gap-[5px]">
-          <Icon name="attach_file" size={15} />
-          {item.docs}
-        </span>
+      <div className="flex items-center justify-between gap-3 px-4 py-3 mt-3.5 border-t border-[var(--border)]">
+        <div className="flex items-center gap-4 text-[11px] leading-none text-[var(--faint)]">
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <Icon name="history" size={14} />
+            {item.submitted}
+          </span>
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <Icon name="attach_file" size={14} />
+            {item.docs}
+          </span>
+        </div>
         <button
           type="button"
-          className="ml-auto inline-flex items-center justify-center gap-2 h-[34px] px-4 rounded-[6px] text-[13px] font-semibold bg-[var(--surface)] text-[var(--ink)] border border-[var(--border)] transition-colors hover:bg-[var(--surface-alt)]"
+          className="shrink-0 inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--navy)] whitespace-nowrap transition-opacity hover:opacity-70"
         >
           View Details
           <Icon name="arrow_forward" size={15} />
