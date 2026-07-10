@@ -1,0 +1,87 @@
+:root {
+  /* shared brand */
+  --navy: #000033;
+  /* App B tokens */
+  --navy-hover: #0a0a4d; --navy-muted: #4a4a7a;
+  --navy-100: rgba(0,0,51,.08); --navy-200: rgba(0,0,51,.16);
+  --page-bg: #f5f5f5; --surface: #ffffff; --surface-sunken: #fafafa;
+  --border: #e5e5ea; --border-strong: #d4d4dc;
+  --text: #16161d; --text-muted: #6b6b7b; --text-faint: #9a9aa8;
+  --text-on-navy: #ffffff; --text-on-navy-muted: rgba(255,255,255,.62);
+  --info-soft: #d9e9ff; --danger-soft: #fdecea; --success-soft: #e8f5e9; --warn-soft: #fef3e2;
+  --info-fg: #1c4b8a; --danger-fg: #b3261e; --success-fg: #1b5e20; --warn-fg: #8a5a00;
+  --info: #3b82f6; --danger: #e5342a; --success: #22b357; --warn: #f0a01e;
+  /* App A tokens */
+  --navy-800: #0a0a44; --navy-700: #14145a; --navy-600: #23236e;
+  --navy-tint: #e9eaf2; --navy-tint-strong: #d5d7e6;
+  --bg: #eef0f3; --surface-alt: #f8f9fa;
+  --ink: #17181c; --muted: #565b64; --faint: #878d96;
+  --amber-bg: #fff4e5; --amber-fg: #8a5300;
+  --green-bg: #e6f4ea; --green-fg: #1a7f37;
+  --blue-bg: #e7f0fe; --blue-fg: #14407f;
+  --red-bg: #fdecea; --red-fg: #b3261e;
+  /* radii */
+  --r-sm: 6px; --r-card: 10px; --r-pill: 999px;
+  /* fonts */
+  --font-sans: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--font-sans); color: var(--text); background: #dfe3e8; -webkit-font-smoothing: antialiased; }
+
+/* utilities Tailwind CDN can't cleanly express */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.font-mono, .mono { font-variant-numeric: tabular-nums; }
+
+/* mobile phone frame */
+.stage { min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #f2f4f7, #dfe3e8); padding: 24px; }
+.phone { position: relative; width: 390px; height: 844px; background: var(--bg);
+  border: 10px solid #0b0b16; border-radius: 44px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,51,.14);
+  outline: 1px solid #2a2a3d; display: flex; flex-direction: column; }
+.phone__notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 150px; height: 26px; background: #0b0b16; border-radius: 0 0 16px 16px; z-index: 40; }
+@media (max-width: 520px) {
+  .stage { padding: 0; }
+  .phone { width: 100vw; height: 100dvh; border: 0; border-radius: 0; outline: 0; }
+  .phone__notch { display: none; }
+}
+
+/* gradients (with the originals' subtle grid/highlight textures folded in as
+   layered element backgrounds — the originals used ::before pseudo overlays) */
+.grad-cycle {
+  background:
+    radial-gradient(400px 160px at 100% 0%, rgba(255, 255, 255, 0.08), transparent 70%),
+    linear-gradient(135deg, var(--navy) 0%, var(--navy-700) 100%);
+}
+.grad-hero {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(150deg, var(--navy-700) 0%, var(--navy) 100%);
+  background-size: 24px 24px, 24px 24px, auto;
+}
+.grad-scan {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(160deg, #2b3242 0%, #131829 55%, var(--navy) 100%);
+  background-size: 26px 26px, 26px 26px, auto;
+}
+.grad-photo {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(135deg, #8e9aa8 0%, #5f6b7a 45%, #454f5c 100%);
+  background-size: 14px 14px, 14px 14px, auto;
+}
+
+/* keyframes */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.spin { animation: spin 0.8s linear infinite; }
+.rise { animation: rise 0.25s ease; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
