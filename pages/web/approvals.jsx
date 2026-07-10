@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { webLayout } from '@/components/web/Layout';
 import { useApi } from '@/lib/web/client';
+import { money as fmtMoney } from '@/lib/format';
 import { Card, Select, StatusPill, Loading, ErrorState } from '@/components/web/ui';
 import { IconInfo, IconX, IconCheck, IconPencil, IconProcessed } from '@/components/web/Icons';
 
-const money = (n) =>
-  `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+// Approvals shows a leading currency symbol; the numeric formatting is shared.
+const money = (n) => `$${fmtMoney(n)}`;
 
 const BTN =
   'inline-flex items-center justify-center gap-2 rounded-[6px] border px-4 py-[11px] text-sm font-semibold whitespace-nowrap transition-colors disabled:opacity-50 disabled:cursor-not-allowed';

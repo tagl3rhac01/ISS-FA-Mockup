@@ -2,14 +2,12 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { webLayout } from '@/components/web/Layout';
 import { useApi } from '@/lib/web/client';
+import { money } from '@/lib/format';
 import { Card, PageHead, Pager, Loading, ErrorState } from '@/components/web/ui';
 import { IconTransfer, IconPlus, IconFilter } from '@/components/web/Icons';
 
 const PAGE_SIZE = 6;
 const EMPTY = { customer: '', description: '', serial: '' };
-
-const money = (n) =>
-  n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const BTN_BASE =
   'inline-flex items-center justify-center gap-2 rounded-[6px] border px-4 py-[11px] text-sm font-semibold whitespace-nowrap transition-colors disabled:opacity-50 disabled:cursor-not-allowed';

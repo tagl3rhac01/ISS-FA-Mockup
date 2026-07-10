@@ -8,7 +8,7 @@ import { formatFix, formatStamp } from '@/lib/format';
 export default function CaptureEvidence() {
   const router = useRouter();
   const { id } = router.query;
-  const { data, loading } = useApi(() => api.capture(id), [id]);
+  const { data, loading } = useApi(id ? () => api.capture(id) : null, [id]);
 
   // Each photo carries the instant it was captured on this device. One is seeded to
   // match the design's "already captured" state; its timestamp is the real capture moment.

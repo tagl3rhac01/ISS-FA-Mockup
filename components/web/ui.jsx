@@ -300,7 +300,7 @@ export function ErrorState({ error }) {
     <div className="p-12 text-center text-sm text-[var(--text-faint)]" role="alert">
       Could not load data. {String(error?.message ?? error)}
       <br />
-      <span className="text-[var(--text-muted)]">Is the API running on port 4000?</span>
+      <span className="text-[var(--text-muted)]">Please refresh the page to try again.</span>
     </div>
   );
 }

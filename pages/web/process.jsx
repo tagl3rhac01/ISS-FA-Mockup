@@ -93,8 +93,12 @@ function ProcessRequest() {
     const a = document.createElement('a');
     a.href = url;
     a.download = `${template.id}-export.csv`;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    // Defer revoke so the download has grabbed the blob (immediate revoke can abort
+    // the download in some browsers).
+    setTimeout(() => URL.revokeObjectURL(url), 0);
     setDownloaded(template.title);
   };
 

@@ -32,7 +32,7 @@ function Spec({ label, value, money }) {
 export default function AssetDetail() {
   const router = useRouter();
   const { id } = router.query;
-  const { data, loading, error } = useApi(() => api.asset(id), [id]);
+  const { data, loading, error } = useApi(id ? () => api.asset(id) : null, [id]);
 
   if (!id || loading) {
     return (
